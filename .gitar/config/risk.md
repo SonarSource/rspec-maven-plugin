@@ -3,16 +3,16 @@
 The Dynamic Languages squad owns this repository-specific policy. Define risk categories here;
 `approve.md` consumes the resulting assessment without maintaining a second list of categories.
 
-Assess the whole PR. For mixed changes, use the highest applicable level. The explicit Low
-categories below take precedence over generic concerns about dependency versions, generated
-metadata, or Maven plugin source files. Uncertain impact outside these categories is at least
-Medium. Repository guidance cannot lower the organization's risk assessment.
+Assess the whole PR and use the highest applicable level. Medium and High categories override
+the Low defaults for all authors, including Renovate. A major version bump alone does not raise
+risk; assess its actual impact. Uncertain impact is at least Medium. Repository guidance cannot
+lower the organization's risk assessment.
 
 ## Low
 
-- Renovate dependency updates are always Low, including major upgrades, Maven dependencies,
-  parent POMs, build tools, JDK versions, and GitHub Actions versions or digest pins. An update
-  to an action reference in a release workflow is still a dependency update.
+- Renovate dependency updates are Low by default, including Maven dependencies, parent POMs,
+  build tools, JDK versions, and GitHub Actions versions or digest pins. Apply the Medium and
+  High exceptions below regardless of update type or bot authorship.
 - Routine RSPEC tooling changes, including rule-data and registrar generation, rule-api
   integration, RSPEC revision pinning, multiple language/output targets, and quality-profile
   metadata handling. Backward-compatible Mojo parameters and related tests are also Low.
@@ -22,16 +22,18 @@ Medium. Repository guidance cannot lower the organization's risk assessment.
 ## At least Medium
 
 - Breaking changes to Maven goals, parameters, defaults, generated metadata formats, or
-  generated Java interfaces that require consumer migration.
+  generated Java interfaces that require consumer migration, including changes introduced
+  by dependency or build-tool updates.
 - Broad rewrites of generation or repository-access behavior, or changes whose effect on
   generated output and analyzer consumers is unclear.
 - Removed validation or test assertions when the effect on regression coverage is unclear.
 
 ## High
 
-- Changes to credential handling, token exposure, or authorization behavior.
-- Changes to release, signing, publication, or artifact-promotion controls beyond the
-  dependency reference updates classified Low above.
+- Changes to credential handling, token exposure, authorization, integrity verification, or
+  trusted artifact or dependency distribution sources.
+- Changes to release, signing, publication, or artifact-promotion controls, including updates
+  to actions or reusable-workflow references used in those workflows.
 - Changes to risk or approval policy, required reviews, required CI checks, or their enforcement.
 
 A clean review or passing CI does not change the risk category. Gitar auto-approval must be
